@@ -355,7 +355,7 @@ footer{
     <section id="proyectos">
       <div class="shead">
         <span class="num">01 — Proyectos</span>
-        <h2>Seis proyectos</h2>
+        <h2>Siete proyectos</h2>
         <p>Ninguno está en producción. Cada uno parte de un problema concreto y está construido como si fuera a estarlo. Están ordenados por lo que más me enseñaron.</p>
       </div>
 
@@ -380,7 +380,31 @@ footer{
             <li><b>Respaldo en menos de 5 s</b> — timeout, error del proveedor o JSON inválido terminan en una respuesta fija y un aviso al dueño por Telegram.</li>
             <li><b>El modelo no decide efectos</b> — no tiene herramientas; n8n registra el lead o avisa según la intención que devuelve.</li>
             <li><b>Límite de mensajes</b> por contacto y por cuenta, para acotar el gasto aunque alguien rote de usuario.</li>
-            <li><b>21 tests end-to-end</b> contra el contenedor real de n8n, con el modelo, Telegram y la planilla simulados.</li>
+            <li><b>103 tests</b> — E2E contra el contenedor real de n8n, con el modelo, Telegram y la planilla simulados, y ataques al control de precios.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="proj">
+        <div class="lead">
+          <h3>Agente de búsqueda laboral</h3>
+          <p class="meta">
+            Python · MCP · Claude · Groq<span class="sep">/</span>Streamlit<br>
+            Agente que compara ofertas con un CV<span class="sep">/</span>2026
+          </p>
+          <p class="desc">Leer avisos uno por uno lleva horas, y un modelo suelto recomienda ofertas que no existen o que piden algo que no tenés. Este agente busca ofertas actuales, las compara con el CV y explica cuáles encajan, qué falta y por qué descartó el resto. No postula ni envía datos.</p>
+          <div class="links">
+            <a href="https://github.com/MartinZ18/agente-busqueda-laboral">Código →</a>
+            <a href="https://github.com/MartinZ18/agente-busqueda-laboral#resultados-medidos">Resultados medidos →</a>
+          </div>
+        </div>
+        <div class="detail">
+          <span class="dl">Lo técnico</span>
+          <ul>
+            <li><b>Límites en el servidor</b> — el informe se guarda solo si cada URL salió de una búsqueda real, y no se puede recomendar una oferta con un requisito excluyente sin cumplir.</li>
+            <li><b>Medido en cada cambio</b> — la relevancia pasó de 31 % a 82–86 % en las últimas tres corridas, con un costo de US$ 0,33 a 0,35 por búsqueda.</li>
+            <li><b>Avisos como texto no confiable</b> — el agente solo puede leer páginas que devolvió la búsqueda, para que un aviso con instrucciones ocultas no lo use para sacar datos.</li>
+            <li><b>Dos formas de uso</b> — app web local o servidor MCP, con las mismas herramientas.</li>
           </ul>
         </div>
       </article>
