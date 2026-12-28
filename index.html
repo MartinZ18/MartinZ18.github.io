@@ -355,7 +355,7 @@ footer{
     <section id="proyectos">
       <div class="shead">
         <span class="num">01 — Proyectos</span>
-        <h2>Siete proyectos</h2>
+        <h2>Ocho proyectos</h2>
         <p>Ninguno está en producción. Cada uno parte de un problema concreto y está construido como si fuera a estarlo. Están ordenados por lo que más me enseñaron.</p>
       </div>
 
@@ -381,6 +381,30 @@ footer{
             <li><b>El modelo no decide efectos</b> — no tiene herramientas; n8n registra el lead o avisa según la intención que devuelve.</li>
             <li><b>Límite de mensajes</b> por contacto y por cuenta, para acotar el gasto aunque alguien rote de usuario.</li>
             <li><b>103 tests</b> — E2E contra el contenedor real de n8n, con el modelo, Telegram y la planilla simulados, y ataques al control de precios.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="proj">
+        <div class="lead">
+          <h3>WhatsApp Booking</h3>
+          <p class="meta">
+            FastAPI · PostgreSQL · n8n · MercadoPago<span class="sep">/</span>Python 3.13<br>
+            Reservas con seña por WhatsApp<span class="sep">/</span>2026
+          </p>
+          <p class="desc">Un consultorio que da turnos por WhatsApp pierde tiempo coordinando y pierde plata cuando alguien no aparece. El cliente reserva por chat, paga una seña y recibe un recordatorio 24 horas antes.</p>
+          <p class="desc">Nunca corrió con cuentas reales de WhatsApp o MercadoPago. El README lista las limitaciones y las fallas de seguridad que siguen abiertas.</p>
+          <div class="links">
+            <a href="https://github.com/MartinZ18/whatsapp-booking">Código →</a>
+          </div>
+        </div>
+        <div class="detail">
+          <span class="dl">Lo técnico</span>
+          <ul>
+            <li><b>Sin doble reserva</b> — un índice único parcial en PostgreSQL decide quién gana cuando dos personas piden el mismo turno a la vez.</li>
+            <li><b>Pagos verificados</b> — el webhook comprueba la firma, vuelve a consultar el pago y no se duplica si llega dos veces.</li>
+            <li><b>Asistente sin confianza</b> — el modelo usa una clave propia limitada a rutas exactas y solo ve las reservas de quien escribe.</li>
+            <li><b>Más de 300 pruebas</b> contra PostgreSQL real, con carreras y ataques incluidos.</li>
           </ul>
         </div>
       </article>
